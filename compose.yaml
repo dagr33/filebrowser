@@ -1,7 +1,10 @@
 services:
   filebrowser:
     container_name: filebrowser
-    image: filebrowser/filebrowser:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: filebrowser-local:latest
     networks:
       - filebrowser
     ports:

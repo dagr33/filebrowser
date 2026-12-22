@@ -6,6 +6,8 @@ const staticURL: string = window.FileBrowser.StaticURL;
 const recaptcha: string = window.FileBrowser.ReCaptcha;
 const recaptchaKey: string = window.FileBrowser.ReCaptchaKey;
 const signup: boolean = window.FileBrowser.Signup;
+const minimumPasswordLength: number =
+  window.FileBrowser.MinimumPasswordLength || 0;
 const version: string = window.FileBrowser.Version;
 const logoURL = `${staticURL}/img/logo.svg`;
 const noAuth: boolean = window.FileBrowser.NoAuth;
@@ -30,6 +32,7 @@ export {
   recaptcha,
   recaptchaKey,
   signup,
+  minimumPasswordLength,
   version,
   noAuth,
   authMethod,

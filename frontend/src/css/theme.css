@@ -486,6 +486,118 @@ table th {
   text-align: center;
 }
 
+#login .login-tabs {
+  display: flex;
+  gap: 0.25em;
+  padding: 0.25em;
+  margin-bottom: 1.25em;
+  background: var(--surfaceSecondary);
+  border-radius: var(--radius);
+}
+
+#login .login-tabs button {
+  flex: 1;
+  border: 0;
+  padding: 0.6em 0.5em;
+  font: inherit;
+  font-weight: 500;
+  color: var(--textPrimary);
+  background: transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+#login .login-tabs button.active {
+  color: var(--brand-navy);
+  background: var(--surfacePrimary);
+  box-shadow: var(--shadow-sm);
+}
+
+#login .login-tabs button:focus-visible,
+#login .login-reveal:focus-visible,
+#login .login-switch a:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+#login .login-label {
+  display: block;
+  margin: 0 0 0.35em;
+  font-size: 0.85em;
+  font-weight: 500;
+  color: var(--textSecondary);
+}
+
+#login .login-password {
+  position: relative;
+}
+
+#login .login-password .input {
+  padding-right: 3em;
+}
+
+#login .login-reveal {
+  position: absolute;
+  top: 0;
+  right: 0.25em;
+  height: calc(100% - 0.75em);
+  display: flex;
+  align-items: center;
+  padding: 0 0.5em;
+  border: 0;
+  background: transparent;
+  color: var(--textPrimary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+#login .login-reveal .material-icons {
+  font-size: 1.25em;
+}
+
+#login p.login-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  margin: -0.4em 0 0.85em;
+  font-size: 0.8em;
+  font-weight: 400;
+  text-align: left;
+  cursor: default;
+  color: var(--textPrimary);
+}
+
+#login p.login-hint .material-icons {
+  font-size: 1.2em;
+}
+
+#login p.login-hint.ok {
+  color: var(--brand-green);
+}
+
+#login p.login-hint.bad {
+  color: var(--red);
+}
+
+#login .button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: none;
+}
+
+#login p.login-switch {
+  margin-top: 1em;
+  font-weight: 400;
+  color: var(--textPrimary);
+  cursor: default;
+}
+
+#login .login-switch a {
+  color: var(--brand-navy);
+  font-weight: 600;
+  border-radius: 4px;
+}
+
 /* * * * * * * * * * TOASTS * * * * * * * * * */
 
 .Vue-Toastification__toast {

@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "node /private/tmp/claude-501/s/330437327533/scratchpad/mock/server.mjs & cd frontend && ./node_modules/.bin/vite --port 5173 --strictPort"],
+      "port": 5173
+    },
+    {
+      "name": "frontend-real",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "D=/private/tmp/claude-501/s/919296163800/scratchpad/fbdev; mkdir -p $D/srv && /opt/homebrew/bin/go run . -a 127.0.0.1 -p 8080 -r $D/srv -d $D/filebrowser.db --noauth & cd frontend && ./node_modules/.bin/vite --port 5173 --strictPort"],
+      "port": 5173
+    }
+  ]
+}

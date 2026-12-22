@@ -12,6 +12,9 @@ services:
     volumes:
       - filebrowser:/flux/vault
     environment:
+      # Let visitors create their own account. Each new account gets a private
+      # home folder. Applies on first start, when the database is created.
+      - FB_SIGNUP=true
       - FB_REDIS_CACHE_URL=redis://default:filebrowser@redis:6379 # Use rediss:// for ssl
 
   redis:

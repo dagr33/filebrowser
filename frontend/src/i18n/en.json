@@ -113,20 +113,30 @@
     "help": "Help"
   },
   "login": {
-    "createAnAccount": "Create an account",
-    "loginInstead": "Already have an account",
+    "createAnAccount": "Create account",
+    "loginInstead": "Sign in",
     "password": "Password",
-    "passwordConfirm": "Password Confirmation",
+    "passwordConfirm": "Confirm password",
     "passwordsDontMatch": "Passwords don't match",
-    "signup": "Signup",
-    "submit": "Login",
+    "signup": "Create account",
+    "submit": "Sign in",
     "username": "Username",
     "usernameTaken": "Username already taken",
     "wrongCredentials": "Wrong credentials",
-    "passwordTooShort": "Password must be at least {min} characters",
+    "passwordTooShort": "Use at least {min} characters",
     "logout_reasons": {
       "inactivity": "You have been logged out due to inactivity."
-    }
+    },
+    "chooseMode": "Sign in or create an account",
+    "usernamePlaceholder": "Enter your username",
+    "passwordPlaceholder": "Enter your password",
+    "passwordConfirmPlaceholder": "Type your password again",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "passwordsMatch": "Passwords match",
+    "pleaseWait": "Please wait…",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?"
   },
   "permanent": "Permanent",
   "prompts": {

@@ -88,6 +88,7 @@ func init() {
 	flags.Bool("noauth", false, "use the noauth auther when using quick setup")
 	flags.String("username", "admin", "username for the first user when using quick setup")
 	flags.String("password", "", "hashed password for the first user when using quick setup")
+	flags.Bool("signup", false, "allow users to sign up when using quick setup (each user gets their own home directory)")
 	flags.Uint32("socketPerm", 0666, "unix socket file permissions")
 	flags.String("cacheDir", "", "file cache directory (disabled if empty)")
 	flags.String("redisCacheUrl", "", "redis cache URL (for multi-instance deployments), e.g. redis://user:pass@host:port")
@@ -456,6 +457,13 @@ func quickSetup(v *viper.Viper, s *storage.Storage) error {
 		Commands: nil,
 		Shell:    nil,
 		Rules:    nil,
+	}
+
+	// Open registration always gets per-user home directories, so that
+	// self-registered users can't see each other's files.
+	if v.GetBool("signup") {
+		set.Signup = true
+		set.CreateUserDir = true
 	}
 
 	var err error

@@ -19,6 +19,12 @@
             show="share"
           />
           <action
+            v-if="headerButtons.send"
+            icon="send"
+            :label="t('transfer.title')"
+            show="send-files"
+          />
+          <action
             v-if="headerButtons.rename"
             icon="mode_edit"
             :label="t('buttons.rename')"
@@ -96,6 +102,12 @@
         icon="share"
         :label="t('buttons.share')"
         show="share"
+      />
+      <action
+        v-if="headerButtons.send"
+        icon="send"
+        :label="t('transfer.title')"
+        show="send-files"
       />
       <action
         v-if="headerButtons.rename"
@@ -267,6 +279,12 @@
             icon="share"
             :label="t('buttons.share')"
             show="share"
+          />
+          <action
+            v-if="headerButtons.send"
+            icon="send"
+            :label="t('transfer.title')"
+            show="send-files"
           />
           <action
             v-if="headerButtons.rename"
@@ -485,6 +503,11 @@ const headerButtons = computed(() => {
       fileStore.selectedCount === 1 &&
       authStore.user?.perm.share &&
       authStore.user?.perm.download,
+    send:
+      fileStore.selectedCount > 0 &&
+      authStore.user?.perm.share &&
+      authStore.user?.perm.download &&
+      authStore.user?.perm.create,
     move: fileStore.selectedCount > 0 && authStore.user?.perm.rename,
     copy: fileStore.selectedCount > 0 && authStore.user?.perm.create,
   };

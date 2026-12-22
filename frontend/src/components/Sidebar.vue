@@ -38,6 +38,29 @@
         </button>
       </div>
 
+      <div>
+        <button
+          v-if="user.perm.share && user.perm.download && user.perm.create"
+          class="action"
+          @click="showHover('send-files')"
+          :aria-label="$t('transfer.title')"
+          :title="$t('transfer.title')"
+        >
+          <i class="material-icons">send</i>
+          <span>{{ $t("transfer.title") }}</span>
+        </button>
+        <button
+          class="action"
+          @click="showHover('inbox')"
+          :aria-label="$t('transfer.inbox')"
+          :title="$t('transfer.inbox')"
+        >
+          <i class="material-icons">inbox</i>
+          <span>{{ $t("transfer.inbox") }}</span>
+          <span v-if="unread.length" class="badge">{{ unread.length }}</span>
+        </button>
+      </div>
+
       <div v-if="user.perm.admin">
         <button
           class="action"
@@ -120,6 +143,7 @@ import { mapActions, mapState } from "pinia";
 import { useAuthStore } from "@/stores/auth";
 import { useFileStore } from "@/stores/file";
 import { useLayoutStore } from "@/stores/layout";
+import { useInboxStore } from "@/stores/inbox";
 
 import * as auth from "@/utils/auth";
 import {
@@ -152,6 +176,7 @@ export default {
     ...mapState(useAuthStore, ["user", "isLoggedIn"]),
     ...mapState(useFileStore, ["isFiles", "reload"]),
     ...mapState(useLayoutStore, ["currentPromptName"]),
+    ...mapState(useInboxStore, ["unread"]),
     active() {
       return this.currentPromptName === "sidebar";
     },

@@ -1,0 +1,152 @@
+.inbox-popup {
+  position: fixed;
+  right: 1em;
+  bottom: 1em;
+  width: 22em;
+  max-width: calc(100% - 2em);
+  max-height: calc(100% - 2em);
+  overflow: auto;
+  z-index: 10001;
+}
+
+.inbox-popup .card {
+  margin: 0.5em 0 0;
+  box-shadow: var(--shadow-lg);
+  border-top: 3px solid var(--brand-green);
+  animation: 0.25s ease-out inbox-popup-enter;
+}
+
+.inbox-popup .card h2 {
+  font-size: 1.1em;
+}
+
+html[dir="rtl"] .inbox-popup {
+  right: auto;
+  left: 1em;
+}
+
+@keyframes inbox-popup-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inbox-popup .card {
+    animation: none;
+  }
+}
+
+.transfer p {
+  margin: 0 0 0.5em;
+}
+
+.transfer-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+  padding: 0.5em 0.75em;
+}
+
+.transfer ul,
+#send-files .attachments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.transfer-from,
+.transfer li,
+#send-files .attachments li {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.transfer-from span,
+.transfer li span,
+#send-files .attachments span,
+#send-files .recipients span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transfer small {
+  color: var(--textPrimary);
+  white-space: nowrap;
+}
+
+.transfer i,
+#send-files .recipients i,
+#send-files .attachments li > i {
+  color: var(--brand-blue);
+}
+
+.inbox-item {
+  display: block;
+  width: 100%;
+  margin: 0 0 0.5em;
+  padding: 0.75em;
+  font: inherit;
+  text-align: start;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--borderPrimary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.inbox-item:hover {
+  background: var(--hover);
+}
+
+.inbox-item.unread {
+  border-color: var(--brand-green);
+}
+
+#send-files .recipients {
+  max-height: 13em;
+  overflow: auto;
+  margin-bottom: 1em;
+}
+
+#send-files .recipients label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.5em;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+#send-files .recipients label:hover {
+  background: var(--hover);
+}
+
+#send-files .recipients label.selected {
+  background: var(--accent-soft);
+}
+
+#send-files textarea {
+  margin-top: 1em;
+  font-family: inherit;
+  resize: vertical;
+}
+
+nav .action .badge {
+  float: right;
+  min-width: 1.6em;
+  padding: 0 0.4em;
+  border-radius: 1em;
+  background: var(--brand-green);
+  color: #fff;
+  font-size: 0.8em;
+  line-height: 1.6em;
+  text-align: center;
+}

@@ -79,6 +79,11 @@ func NewHandler(
 	api.PathPrefix("/share").Handler(monkey(sharePostHandler, "/api/share")).Methods("POST")
 	api.PathPrefix("/share").Handler(monkey(shareDeleteHandler, "/api/share")).Methods("DELETE")
 
+	api.Handle("/transfers/recipients", monkey(transferRecipientsHandler, "")).Methods("GET")
+	api.Handle("/transfers/read", monkey(transferReadHandler, "")).Methods("POST")
+	api.Handle("/transfers", monkey(transferListHandler, "")).Methods("GET")
+	api.Handle("/transfers", monkey(transferPostHandler, "")).Methods("POST")
+
 	api.Handle("/settings", monkey(settingsGetHandler, "")).Methods("GET")
 	api.Handle("/settings", monkey(settingsPutHandler, "")).Methods("PUT")
 

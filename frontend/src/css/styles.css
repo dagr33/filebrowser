@@ -18,6 +18,7 @@
 @import "./mdPreview.css";
 @import "./context-menu.css";
 @import "./theme.css";
+@import "./transfer.css";
 
 /* For testing only
  :focus {

@@ -318,5 +318,21 @@
     "minutes": "Minutes",
     "seconds": "Seconds",
     "unit": "Time Unit"
+  },
+  "transfer": {
+    "title": "Send to user",
+    "send": "Send",
+    "sending": "Sending...",
+    "sent": "Sent to {name}.",
+    "searchUser": "Search user...",
+    "noUsers": "No users found.",
+    "addFiles": "Add files from computer",
+    "message": "Message (optional)",
+    "inbox": "Received files",
+    "received": "You received files",
+    "from": "From {name}",
+    "more": "and {count} more",
+    "empty": "Nobody has sent you files yet.",
+    "open": "Open"
   }
 }

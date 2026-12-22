@@ -7,6 +7,7 @@ import (
 	"github.com/filebrowser/filebrowser/v2/settings"
 	"github.com/filebrowser/filebrowser/v2/share"
 	"github.com/filebrowser/filebrowser/v2/storage"
+	"github.com/filebrowser/filebrowser/v2/transfer"
 	"github.com/filebrowser/filebrowser/v2/users"
 )
 
@@ -27,5 +28,6 @@ func NewStorage(db *storm.DB) (*storage.Storage, error) {
 		Users:    userStore,
 		Share:    shareStore,
 		Settings: settingsStore,
+		Transfer: transfer.NewStorage(transferBackend{db: db}),
 	}, nil
 }
